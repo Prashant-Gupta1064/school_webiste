@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer Academy School Punjab — Your Gateway to Success</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0d1f4e;
+  --royal:#1a3a8f;
+  --gold:#c9a84c;
+  --gold-light:#f0d070;
+  --cream:#faf8f2;
+  --white:#ffffff;
+  --text-dark:#1a1a2e;
+  --text-muted:#5a6070;
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+  --ease-smooth:cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text-dark);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+.cursor{
+  width:12px;height:12px;
+  background:var(--gold);
+  border-radius:50%;
+  position:fixed;pointer-events:none;
+  z-index:9999;
+  transition:transform 0.1s var(--ease-smooth),opacity 0.3s;
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1.5px solid var(--gold);
+  border-radius:50%;
+  position:fixed;pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.18s var(--ease-smooth),width 0.3s,height 0.3s,opacity 0.3s;
+}
+body:hover .cursor{opacity:1}
+.cursor.expanded{transform:translate(-50%,-50%) scale(2.5);opacity:0.5}
+.cursor-ring.expanded{width:60px;height:60px}
+
+/* HEADER */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0;
+  transition:all 0.4s var(--ease-smooth);
+}
+header.scrolled{
+  background:rgba(13,31,78,0.96);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,168,76,0.25);
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  padding:1.2rem 2rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;color:white;
+  text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+  letter-spacing:0.02em;
+}
+.logo-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  flex-shrink:0;
+  transition:transform 0.4s var(--ease-spring);
+}
+.logo:hover .logo-icon{transform:rotate(15deg) scale(1.1)}
+nav ul{list-style:none;display:flex;gap:0.3rem}
+nav a{
+  color:rgba(255,255,255,0.8);
+  text-decoration:none;font-size:0.92rem;font-weight:400;
+  padding:0.55rem 1.1rem;border-radius:6px;
+  transition:all 0.25s var(--ease-smooth);
+  position:relative;letter-spacing:0.01em;
+}
+nav a::after{
+  content:'';position:absolute;
+  bottom:4px;left:50%;right:50%;
+  height:1.5px;background:var(--gold);
+  border-radius:2px;
+  transition:all 0.3s var(--ease-smooth);
+}
+nav a:hover{color:var(--gold-light);background:rgba(255,255,255,0.07)}
+nav a:hover::after{left:15%;right:15%}
+.menu-toggle{
+  display:none;background:none;border:none;
+  color:white;font-size:1.5rem;cursor:pointer;
+  padding:4px;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  position:relative;overflow:hidden;
+  padding:0 2rem;
+}
+#particle-canvas{
+  position:absolute;inset:0;
+  pointer-events:none;
+}
+.hero-bg-shapes{
+  position:absolute;inset:0;pointer-events:none;
+  overflow:hidden;
+}
+.bg-shape{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,0.08),transparent 70%);
+}
+.bg-shape:nth-child(1){width:800px;height:800px;top:-200px;right:-200px;animation:pulsate 8s ease-in-out infinite}
+.bg-shape:nth-child(2){width:600px;height:600px;bottom:-100px;left:-150px;animation:pulsate 10s ease-in-out infinite 2s}
+.bg-shape:nth-child(3){width:400px;height:400px;top:40%;left:20%;animation:pulsate 6s ease-in-out infinite 1s}
+@keyframes pulsate{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.15);opacity:1}}
+
+.hero-content{position:relative;z-index:2;max-width:780px}
+.hero-badge{
+  display:inline-block;
+  background:rgba(201,168,76,0.15);
+  border:1px solid rgba(201,168,76,0.4);
+  color:var(--gold-light);
+  font-size:0.78rem;font-weight:500;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.45rem 1.2rem;border-radius:40px;
+  margin-bottom:1.5rem;
+  opacity:0;transform:translateY(20px);
+  animation:reveal 0.8s var(--ease-smooth) 0.2s forwards;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,6vw,5rem);
+  color:white;
+  line-height:1.12;
+  margin-bottom:1.5rem;
+  opacity:0;transform:translateY(30px);
+  animation:reveal 0.9s var(--ease-smooth) 0.45s forwards;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.15rem;color:rgba(255,255,255,0.65);
+  max-width:520px;margin:0 auto 2.5rem;
+  font-weight:300;line-height:1.7;
+  opacity:0;transform:translateY(30px);
+  animation:reveal 0.9s var(--ease-smooth) 0.65s forwards;
+}
+.hero-actions{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  opacity:0;transform:translateY(30px);
+  animation:reveal 0.9s var(--ease-smooth) 0.85s forwards;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--navy);
+  padding:0.9rem 2.2rem;
+  border:none;border-radius:8px;
+  font-size:1rem;font-weight:500;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:all 0.3s var(--ease-spring);
+  position:relative;overflow:hidden;
+  letter-spacing:0.01em;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold-light),white);
+  opacity:0;transition:opacity 0.3s;
+}
+.btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px rgba(201,168,76,0.4)}
+.btn-primary:hover::before{opacity:0.2}
+.btn-primary:active{transform:translateY(0) scale(0.98)}
+.btn-outline{
+  background:transparent;
+  color:white;
+  padding:0.9rem 2.2rem;
+  border:1.5px solid rgba(255,255,255,0.3);border-radius:8px;
+  font-size:1rem;font-weight:400;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:all 0.3s var(--ease-smooth);
+  letter-spacing:0.01em;
+}
+.btn-outline:hover{
+  background:rgba(255,255,255,0.1);
+  border-color:rgba(255,255,255,0.6);
+  transform:translateY(-3px);
+}
+.ripple{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  transform:scale(0);
+  animation:ripple-anim 0.6s linear;
+  pointer-events:none;
+}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+.hero-message{
+  margin-top:1.8rem;
+  color:var(--gold-light);
+  font-size:1.1rem;font-weight:400;
+  letter-spacing:0.02em;
+  display:none;
+  animation:reveal 0.5s var(--ease-smooth) forwards;
+}
+
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:rgba(255,255,255,0.35);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;
+  animation:bounce 2.5s ease-in-out infinite;
+  opacity:0;
+  animation:reveal 1s 1.5s forwards, bounce 2.5s 2.5s ease-in-out infinite;
+}
+.scroll-hint::after{
+  content:'';display:block;width:1px;height:40px;
+  background:linear-gradient(to bottom,rgba(201,168,76,0.6),transparent);
+  animation:drip 2s ease-in-out infinite;
+}
+@keyframes drip{0%,100%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+@keyframes reveal{to{opacity:1;transform:translateY(0)}}
+
+/* STATS BAR */
+.stats-bar{
+  background:white;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  padding:2rem;
+}
+.stats-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:1.5rem;
+  text-align:center;
+}
+.stat-item{opacity:0;transform:translateY(20px);transition:all 0.6s var(--ease-smooth)}
+.stat-item.visible{opacity:1;transform:none}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;color:var(--royal);font-weight:700;
+  line-height:1;margin-bottom:0.3rem;
+}
+.stat-label{font-size:0.82rem;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-tag{
+  display:inline-block;
+  font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:0.8rem;
+}
+.section-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,2.8rem);
+  color:var(--navy);
+  line-height:1.2;
+}
+.section-header p{
+  color:var(--text-muted);
+  font-size:1.05rem;font-weight:300;
+  max-width:540px;margin:1rem auto 0;
+  line-height:1.7;
+}
+
+/* ABOUT */
+#about{background:white}
+.about-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.about-text p{
+  color:var(--text-muted);line-height:1.8;font-size:1.05rem;
+  font-weight:300;margin-bottom:1.2rem;
+}
+.about-visual{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+}
+.about-card{
+  background:var(--cream);
+  border-radius:14px;padding:1.8rem 1.5rem;
+  text-align:center;
+  border:1px solid rgba(0,0,0,0.05);
+  transition:all 0.35s var(--ease-spring);
+  cursor:default;
+}
+.about-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,0.08);background:white}
+.about-card:nth-child(2){margin-top:1.5rem}
+.about-card:nth-child(4){margin-top:-1.5rem}
+.about-card-icon{font-size:2rem;margin-bottom:0.7rem}
+.about-card h4{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:0.4rem}
+.about-card p{font-size:0.85rem;color:var(--text-muted)}
+
+/* COURSES */
+#courses{background:var(--cream)}
+.courses-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;
+}
+.course-card{
+  background:white;
+  border-radius:16px;
+  padding:2.2rem 2rem;
+  border:1px solid rgba(0,0,0,0.06);
+  transition:all 0.4s var(--ease-smooth);
+  position:relative;overflow:hidden;
+  transform-style:preserve-3d;
+  cursor:pointer;
+  opacity:0;transform:translateY(30px);
+}
+.course-card.visible{
+  animation:card-reveal 0.6s var(--ease-smooth) forwards;
+}
+@keyframes card-reveal{to{opacity:1;transform:translateY(0)}}
+.course-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(26,58,143,0.03),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.course-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s var(--ease-smooth);
+}
+.course-card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 30px 60px rgba(13,31,78,0.12);
+  border-color:rgba(201,168,76,0.3);
+}
+.course-card:hover::before{opacity:1}
+.course-card:hover::after{transform:scaleX(1)}
+.course-icon{
+  width:52px;height:52px;
+  background:linear-gradient(135deg,rgba(26,58,143,0.08),rgba(201,168,76,0.1));
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1.3rem;
+  transition:transform 0.35s var(--ease-spring);
+}
+.course-card:hover .course-icon{transform:scale(1.15) rotate(8deg)}
+.course-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;color:var(--navy);
+  margin-bottom:0.8rem;font-weight:700;
+}
+.course-card p{
+  color:var(--text-muted);font-size:0.9rem;
+  line-height:1.65;font-weight:300;margin-bottom:1.5rem;
+}
+.course-link{
+  color:var(--royal);font-size:0.88rem;font-weight:500;
+  display:inline-flex;align-items:center;gap:0.4rem;
+  transition:gap 0.3s var(--ease-smooth);
+  background:none;border:none;cursor:pointer;font-family:inherit;
+  padding:0;
+}
+.course-link:hover{gap:0.7rem;color:var(--gold)}
+.course-link::after{content:'→'}
+
+/* CONTACT */
+#contact{background:white}
+.contact-wrap{
+  max-width:700px;margin:0 auto;
+}
+.form-card{
+  background:var(--cream);
+  border-radius:20px;
+  padding:3rem;
+  border:1px solid rgba(0,0,0,0.06);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.form-group{margin-bottom:1.4rem}
+.form-group label{
+  display:block;
+  font-size:0.82rem;font-weight:500;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:0.6rem;
+}
+.form-group input,
+.form-group textarea{
+  width:100%;
+  padding:0.85rem 1.1rem;
+  background:white;
+  border:1.5px solid rgba(0,0,0,0.1);
+  border-radius:10px;
+  font-size:0.97rem;
+  font-family:'DM Sans',sans-serif;
+  color:var(--text-dark);
+  transition:all 0.3s var(--ease-smooth);
+  outline:none;
+}
+.form-group input:focus,
+.form-group textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(201,168,76,0.12);
+}
+.form-group textarea{resize:vertical;min-height:130px}
+.error-msg{
+  font-size:0.8rem;color:#d32f2f;margin-top:0.4rem;display:none;
+}
+.error-msg.show{display:block}
+.form-group.error input,
+.form-group.error textarea{border-color:#d32f2f;background:#fff5f5}
+.btn-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--royal),var(--navy));
+  color:white;
+  padding:1rem;border:none;border-radius:10px;
+  font-size:1rem;font-weight:500;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:all 0.3s var(--ease-spring);
+  letter-spacing:0.03em;
+  position:relative;overflow:hidden;
+}
+.btn-submit:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(26,58,143,0.35)}
+.btn-submit:active{transform:scale(0.98)}
+.success-banner{
+  display:none;
+  background:linear-gradient(135deg,#1a7f5e,#2ecc71);
+  color:white;padding:1rem 1.5rem;
+  border-radius:10px;margin-bottom:1.5rem;
+  text-align:center;font-weight:500;
+  animation:reveal 0.4s var(--ease-smooth) forwards;
+}
+.success-banner.show{display:block}
+
+/* FOOTER */
+footer{
+  background:var(--navy);
+  color:rgba(255,255,255,0.6);
+  text-align:center;padding:3rem 2rem;
+}
+footer .footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;color:white;
+  margin-bottom:1rem;display:block;
+}
+footer p{font-size:0.88rem;margin:0.4rem 0;font-weight:300}
+footer .footer-gold{color:var(--gold-light)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:all 0.7s var(--ease-smooth)}
+.reveal.visible{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav ul{
+    display:none;flex-direction:column;
+    position:absolute;top:100%;left:0;right:0;
+    background:rgba(13,31,78,0.98);
+    backdrop-filter:blur(20px);
+    padding:1rem 0;gap:0;
+  }
+  nav ul.active{display:flex}
+  .menu-toggle{display:block}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .form-row{grid-template-columns:1fr}
+  .form-card{padding:2rem 1.5rem}
+  .about-visual{display:none}
+  .stats-inner{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<header id="header">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">🎓</div>
+      Summer Academy
+    </a>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-bg-shapes">
+    <div class="bg-shape"></div>
+    <div class="bg-shape"></div>
+    <div class="bg-shape"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Punjab's Premier Institution</div>
+    <h1>Where <span>Excellence</span><br>Meets Aspiration</h1>
+    <p class="hero-sub">Summer Academy School — shaping tomorrow's leaders through inspired learning, modern pedagogy, and values that endure.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" id="welcome-btn">Discover Our School</button>
+      <button class="btn-outline" onclick="document.querySelector('#courses').scrollIntoView({behavior:'smooth'})">Explore Courses</button>
+    </div>
+    <div class="hero-message" id="hero-message">✨ Welcome! We're honoured you're here. Your journey to excellence starts today. ✨</div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num" data-count="1200">0</div><div class="stat-label">Students Enrolled</div></div>
+    <div class="stat-item"><div class="stat-num" data-count="48">0</div><div class="stat-label">Expert Faculty</div></div>
+    <div class="stat-item"><div class="stat-num" data-count="98">0</div><div class="stat-label">% Pass Rate</div></div>
+    <div class="stat-item"><div class="stat-num" data-count="15">0</div><div class="stat-label">Years of Excellence</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-header reveal">
+      <div class="section-tag">Our Story</div>
+      <h2>Built on a Foundation<br>of Learning & Character</h2>
+      <p>A legacy of academic excellence, modern infrastructure, and teachers who genuinely care.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Summer Academy School is a leading educational institution dedicated to providing quality education and fostering the development of well-rounded students. Since its establishment, we have been committed to academic excellence and character development.</p>
+        <p>Our experienced faculty members are passionate about teaching and mentoring students to achieve their full potential. We believe in creating a supportive learning environment where every student can thrive and succeed.</p>
+        <p>With state-of-the-art facilities and modern teaching methods, we prepare students for the challenges of the future while instilling values of integrity, discipline, and social responsibility.</p>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-card"><div class="about-card-icon">🏛️</div><h4>World-Class Campus</h4><p>Modern labs, smart classrooms & open learning spaces</p></div>
+        <div class="about-card"><div class="about-card-icon">🌱</div><h4>Holistic Growth</h4><p>Beyond academics — arts, sports & life skills</p></div>
+        <div class="about-card"><div class="about-card-icon">🏆</div><h4>Award Winning</h4><p>Recognised for academic excellence in Punjab</p></div>
+        <div class="about-card"><div class="about-card-icon">🤝</div><h4>Community First</h4><p>Strong parent-teacher partnerships always</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-header reveal">
+    <div class="section-tag">What We Teach</div>
+    <h2>Curated Programmes<br>for Every Mind</h2>
+    <p>Rigorous curriculum designed to ignite curiosity and build deep understanding.</p>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-icon">⚗️</div>
+      <h3>Science & Technology</h3>
+      <p>Explore the wonders of science through hands-on experiments and modern laboratory facilities. Physics, chemistry, and biology in an interactive environment.</p>
+      <button class="course-link">Explore Programme</button>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">📐</div>
+      <h3>Mathematics & Logic</h3>
+      <p>Develop problem-solving skills and mathematical thinking. Arithmetic, algebra, geometry, and advanced mathematical concepts taught brilliantly.</p>
+      <button class="course-link">Explore Programme</button>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">📖</div>
+      <h3>Languages & Literature</h3>
+      <p>Master English and regional languages with expert instructors. Enhance communication skills through reading, writing, and literature study.</p>
+      <button class="course-link">Explore Programme</button>
+    </div>
+    <div class="course-card">
+      <div class="course-icon">🎨</div>
+      <h3>Arts & Creativity</h3>
+      <p>Express yourself through drawing, painting, music, and dance. Develop creative thinking and deep artistic appreciation in a nurturing space.</p>
+      <button class="course-link">Explore Programme</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Reach Out</div>
+    <h2>Let's Start a Conversation</h2>
+    <p>Questions about admissions, programmes, or visits? We'd love to hear from you.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="form-card reveal">
+      <div class="success-banner" id="success-banner">✓ Message sent! We'll be in touch within 24 hours.</div>
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your full name">
+            <div class="error-msg" id="name-error">Please enter your name</div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com">
+            <div class="error-msg" id="email-error">Enter a valid email address</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" placeholder="Tell us how we can help..."></textarea>
+          <div class="error-msg" id="message-error">Please write a message</div>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">🎓 Summer Academy School</span>
+  <p class="footer-gold">Punjab's Gateway to Excellence</p>
+  <p>© 2026 Summer Academy School. All rights reserved.</p>
+  <p style="margin-top:0.8rem">📍 123 Education Street, Punjab &nbsp;|&nbsp; 📞 (555) 123-4567 &nbsp;|&nbsp; 📧 info@summeracademy.edu</p>
+</footer>
+
+<script>
+/* CUSTOM CURSOR */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+function animateCursor(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a,button,.course-card,.about-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('expanded');ring.classList.add('expanded')});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('expanded');ring.classList.remove('expanded')});
+});
+
+/* PARTICLE CANVAS */
+const canvas=document.getElementById('particle-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+class Particle{
+  constructor(){this.reset()}
+  reset(){
+    this.x=Math.random()*W;
+    this.y=Math.random()*H;
+    this.r=Math.random()*1.5+0.3;
+    this.vx=(Math.random()-0.5)*0.3;
+    this.vy=-Math.random()*0.4-0.1;
+    this.alpha=Math.random()*0.4+0.1;
+    this.gold=Math.random()>0.7;
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;
+    if(this.y<-5||this.x<-5||this.x>W+5)this.reset();
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=this.gold?`rgba(201,168,76,${this.alpha})`:`rgba(255,255,255,${this.alpha*0.6})`;
+    ctx.fill();
+  }
+}
+for(let i=0;i<130;i++)particles.push(new Particle());
+function animParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{p.update();p.draw()});
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+/* HEADER SCROLL */
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{
+  header.classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* MOBILE NAV */
+document.getElementById('menu-toggle').addEventListener('click',()=>{
+  document.getElementById('nav-menu').classList.toggle('active');
+});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('nav-menu').classList.remove('active');
+}));
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+/* WELCOME BTN */
+let shown=false;
+const wBtn=document.getElementById('welcome-btn');
+const wMsg=document.getElementById('hero-message');
+wBtn.addEventListener('click',function(e){
+  shown=!shown;
+  wMsg.style.display=shown?'block':'none';
+  wBtn.textContent=shown?'Hide Message':'Discover Our School';
+  createRipple(this,e);
+});
+
+/* RIPPLE EFFECT */
+function createRipple(btn,e){
+  const r=document.createElement('span');
+  r.classList.add('ripple');
+  const rect=btn.getBoundingClientRect();
+  const size=Math.max(rect.width,rect.height);
+  r.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+  btn.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+}
+document.querySelectorAll('.btn-primary,.btn-submit').forEach(btn=>{
+  btn.addEventListener('click',e=>createRipple(btn,e));
+});
+
+/* SCROLL REVEAL */
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add('visible');
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.stat-item').forEach(el=>revealObs.observe(el));
+
+/* COURSE CARDS STAGGER */
+const cardObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const cards=document.querySelectorAll('.course-card');
+      cards.forEach((c,i)=>{
+        setTimeout(()=>c.classList.add('visible'),i*120);
+      });
+    }
+  });
+},{threshold:0.1});
+const coursesSection=document.querySelector('#courses .courses-grid');
+if(coursesSection)cardObs.observe(coursesSection);
+
+/* COUNTER ANIMATION */
+function animCount(el,target,suffix){
+  let start=0;
+  const dur=1800,step=16;
+  const inc=target/(dur/step);
+  const timer=setInterval(()=>{
+    start+=inc;
+    if(start>=target){start=target;clearInterval(timer)}
+    el.textContent=Math.floor(start)+(suffix||'');
+  },step);
+}
+const countObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.stat-num').forEach(el=>{
+        const target=parseInt(el.dataset.count);
+        const suffix=el.dataset.count==='98'?'%':el.dataset.count==='1200'?'+':'';
+        animCount(el,target,suffix);
+      });
+      countObs.disconnect();
+    }
+  });
+},{threshold:0.5});
+const statsBar=document.querySelector('.stats-bar');
+if(statsBar)countObs.observe(statsBar);
+
+/* 3D TILT ON COURSE CARDS */
+document.querySelectorAll('.course-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`translateY(-12px) rotateX(${-y*6}deg) rotateY(${x*6}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='translateY(0) rotateX(0) rotateY(0)';
+  });
+});
+
+/* FORM VALIDATION */
+const form=document.getElementById('contact-form');
+const nameI=document.getElementById('name');
+const emailI=document.getElementById('email');
+const msgI=document.getElementById('message');
+const banner=document.getElementById('success-banner');
+function showErr(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.parentElement.classList.add('error');
+  el.classList.add('show');
+}
+function clearErrs(){
+  document.querySelectorAll('.form-group').forEach(g=>g.classList.remove('error'));
+  document.querySelectorAll('.error-msg').forEach(m=>m.classList.remove('show'));
+}
+const emailRx=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  banner.classList.remove('show');
+  clearErrs();
+  let ok=true;
+  if(!nameI.value.trim()){showErr('name-error');ok=false}
+  if(!emailI.value.trim()||!emailRx.test(emailI.value)){showErr('email-error');ok=false}
+  if(!msgI.value.trim()){showErr('message-error');ok=false}
+  if(ok){
+    banner.classList.add('show');
+    form.reset();
+    setTimeout(()=>banner.classList.remove('show'),5000);
+  }
+});
+[nameI,emailI,msgI].forEach(i=>{
+  i.addEventListener('input',()=>{
+    i.parentElement.classList.remove('error');
+    const err=i.parentElement.querySelector('.error-msg');
+    if(err)err.classList.remove('show');
+  });
+});
+</script>
+</body>
+</html>
